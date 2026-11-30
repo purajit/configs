@@ -137,8 +137,8 @@ startup and restores the old lockfile and package checkouts if that fails."
 (when (fboundp 'mouse-wheel-mode) (mouse-wheel-mode 1))
 (xterm-mouse-mode 1)
 (setq window-divider-default-places t
-      window-divider-default-bottom-width 1
-      window-divider-default-right-width 1)
+  window-divider-default-bottom-width 1
+  window-divider-default-right-width 1)
 ;; On a terminal, `window-divider-mode' renders a full character-cell bar and
 ;; takes precedence over the thin `vertical-border' glyph below.
 (window-divider-mode -1)
@@ -160,8 +160,8 @@ startup and restores the old lockfile and package checkouts if that fails."
 (add-hook 'window-configuration-change-hook
   (lambda ()
     (let ((table (or buffer-display-table
-                     standard-display-table
-                     (setq standard-display-table (make-display-table)))))
+                   standard-display-table
+                   (setq standard-display-table (make-display-table)))))
       (set-display-table-slot table 'vertical-border ?│)
       (set-window-display-table (selected-window) table))))
 
@@ -502,8 +502,8 @@ startup and restores the old lockfile and package checkouts if that fails."
   ;; background to the buffer leaves only the thin `│' foreground visible.
   (defun pm/style-window-divider (&optional _theme)
     (set-face-background 'vertical-border
-                         (face-background 'default nil t)
-                         nil))
+      (face-background 'default nil t)
+      nil))
   (add-hook 'enable-theme-functions #'pm/style-window-divider))
 
 (use-package auto-dark
@@ -518,6 +518,8 @@ startup and restores the old lockfile and package checkouts if that fails."
   ;; the package's five-second polling fallback so every frame type switches.
   (when (eq system-type 'darwin)
     (auto-dark-start-timer)))
+
+(set-face-background 'default "undefined")
 
 ;;;; Extra file formats retained from the Doom setup
 

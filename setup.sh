@@ -148,11 +148,6 @@ function setup_shell {
   overwrite_with_symlink "${HOME}/code/tmux-plugins/tmux-battery" "${HOME}/.tmux/plugins/tmux-battery"
   printf "%s%s Terraform plugins installed\n" "${GREEN}" "${RESET}"
 
-  if [ -n "$TMUX" ]; then
-    tmux source "${HOME}/.tmux.conf"
-    printf "%s%s Active tmux session updated to latest configs\n" "${GREEN}" "${RESET}"
-  fi
-
   # Alacritty
   overwrite_with_symlink "${CONFIG_HOME}/alacritty.toml" "${HOME}/.config/alacritty.toml"
   # Theming
@@ -169,6 +164,11 @@ function setup_shell {
   # Ghostty
   overwrite_with_symlink "${CONFIG_HOME}/ghostty" "${HOME}/.config/ghostty"
   printf "%s%s Configured Ghostty\n" "${GREEN}" "${RESET}"
+
+  # Rex
+  clone_repo "https://github.com/purajit/rex-fingers.git"
+  overwrite_with_symlink "${CONFIG_HOME}/rex/init.lua" "${HOME}/.config/rex/init.lua"
+  printf "%s%s Configured Rex\n" "${GREEN}" "${RESET}"
 }
 
 function setup_automation {
@@ -658,13 +658,20 @@ function setup_misc {
 
   overwrite_with_symlink "${CONFIG_HOME}/_editorconfig" "${HOME}/.editorconfig"
   overwrite_with_symlink "${CONFIG_HOME}/pandoc" "${HOME}/.local/share/pandoc"
+  mkdir -p "${HOME}/Documents/reading"
+  overwrite_with_symlink "${CONFIG_HOME}/markdown-to-pdf.mk" "${HOME}/Documents/reading/Makefile"
+  printf "%s%s Configured readings, pandoc\n" "${GREEN}" "${RESET}"
 
   mkdir -p "${HOME}/.ipython/profile_default/"
   overwrite_with_symlink "${CONFIG_HOME}/ipython_config.py" "${HOME}/.ipython/profile_default/ipython_config.py"
+  printf "%s%s Configured ipython\n" "${GREEN}" "${RESET}"
   mkdir -p "${HOME}/.config/gh-dash"
   overwrite_with_symlink "${CONFIG_HOME}/gh-dash-config.yml" "${HOME}/.config/gh-dash/config.yml"
+  printf "%s%s Configured gh-dash\n" "${GREEN}" "${RESET}"
+  # TODO: remove
   mkdir -p "${HOME}/.config/zed"
   overwrite_with_symlink "${CONFIG_HOME}/zed-settings.json" "${HOME}/.config/zed/settings.json"
+  printf "%s%s Configured zed\n" "${GREEN}" "${RESET}"
 
   mkdir -p "${HOME}/.ssh"
   overwrite_with_symlink "${CONFIG_HOME}/ssh_config" "${HOME}/.ssh/config"
