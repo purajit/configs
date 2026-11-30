@@ -1,0 +1,4 @@
+jumps:
+  "pool.kubevirt.io/v1beta1/virtualmachinepools":
+    targetGVR: "kubevirt.io/v1/virtualmachines"
+    labelSelector: "kubevirt.io/vmpool={{.metadata.name}}"
