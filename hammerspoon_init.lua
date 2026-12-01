@@ -38,4 +38,4 @@ spoon.PopClick.actions = {
 spoon.PopClick:bindHotkey({"control", "command"}, "p")
 
 hs.loadSpoon("AmbientDarkLightSwitcher")
-spoon.AmbientDarkLightSwitcher.luxThreshold = 25
+spoon.AmbientDarkLightSwitcher.luxThreshold = 50
