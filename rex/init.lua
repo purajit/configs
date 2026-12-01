@@ -25,7 +25,8 @@ rex.bind("copy/alt+v", "pane.copy_mode.move", { to = "page_up" })
 rex.bind("copy/ctrl+space", "pane.copy_mode.select", { mode = "char" })
 
 -- tmux-fingers
-package.path = package.path .. ";/Users/purajit.malalur/code/purajit/rex-fingers/?.lua"
+local home = assert(os.getenv("HOME"), "HOME environment variable is not set")
+package.path = package.path .. ";" .. home .. "/code/purajit/rex-fingers/?.lua"
 require("rex-fingers")
 
 -- Emacs incremental-search keys: the first C-s/C-r starts a search; later
